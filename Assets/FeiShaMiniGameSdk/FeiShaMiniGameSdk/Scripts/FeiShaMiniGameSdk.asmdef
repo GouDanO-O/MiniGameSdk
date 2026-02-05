@@ -2,7 +2,9 @@
     "name": "FeiShaMiniGameSdk",
     "rootNamespace": "FeiShaMiniGameSdk",
     "references": [
-        "GUID:6055be8ebefd69e48b49212b09b47b2f"
+        "GUID:6055be8ebefd69e48b49212b09b47b2f",
+        "GUID:5efd170ecd8084500bed5692932fe14e",
+        "GUID:eb6ae48726f0b434e9d6ea7d36a67545"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

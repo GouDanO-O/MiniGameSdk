@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -37,6 +38,8 @@ namespace Core.FeiShaMiniGameSdk.Interface
         /// <returns></returns>
         bool WillShowPrivacyThenInit();
 
+        void AddAdShowCount(EAdType adType);
+        
         /// <summary>
         /// 退出游戏
         /// </summary>
@@ -52,6 +55,21 @@ namespace Core.FeiShaMiniGameSdk.Interface
         /// </summary>
         void ShareThisGame();
 
+        /// <summary>
+        /// IAP内购
+        /// </summary>
+        void PurchasingIap(string productId, Action<bool> callback);
+
+        /// <summary>
+        /// 获取所有补单成功的订单号列表
+        /// </summary>
+        /// <returns></returns>
+        List<string> GetReconsumeErrorOrders();
+
+        void RestorePurchases(Action<List<string>> callback);
+        
+        void ConsumePurchases(string productId, Action<bool> callback);
+        
         void ShowBanner(bool isAutoShow);
         
         void ShowInterstitial(bool isAutoShow);

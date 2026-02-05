@@ -1,4 +1,5 @@
 ﻿#if HuaweiSdk
+
 using HWWASM;
 #if UNITY_WEBGL && !UNITY_EDITOR
 	public class PlayerPrefs

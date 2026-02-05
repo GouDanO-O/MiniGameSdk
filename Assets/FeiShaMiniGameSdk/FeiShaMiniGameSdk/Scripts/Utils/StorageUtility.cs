@@ -2,9 +2,8 @@ using System;
 #if HuaweiSdk
 using HWWASM;
 #elif WxSdk
-
+using WeChatWASM;
 #endif
-
 using UnityEngine;
 
 namespace Core.FeiShaMiniGameSdk
@@ -21,9 +20,13 @@ namespace Core.FeiShaMiniGameSdk
         {
             try
             {
+#if WxSdk
+                WX.StorageSetStringSync(key, value);
+#else
                 PlayerPrefs.SetString(key, value);
                 PlayerPrefs.Save();
                 LogUtility.Log($"存储字符串: {key} = {value}");
+#endif
             }
             catch (Exception e)
             {
@@ -38,9 +41,14 @@ namespace Core.FeiShaMiniGameSdk
         {
             try
             {
+#if WxSdk
+                return WX.StorageGetStringSync(key,defaultValue);
+#else
                 string value = PlayerPrefs.GetString(key, defaultValue);
                 LogUtility.Log($"获取字符串: {key} = {value}");
                 return value;
+#endif
+
             }
             catch (Exception e)
             {
@@ -60,8 +68,13 @@ namespace Core.FeiShaMiniGameSdk
         {
             try
             {
+#if WxSdk
+                WX.StorageSetIntSync(key,value);
+#else
                 PlayerPrefs.SetInt(key, value);
                 PlayerPrefs.Save();
+#endif
+
             }
             catch (Exception e)
             {
@@ -76,11 +89,11 @@ namespace Core.FeiShaMiniGameSdk
         {
             try
             {
-                if (HasKey(key))
-                {
-                    return PlayerPrefs.GetInt(key, defaultValue);
-                }
-                return defaultValue;
+#if WxSdk
+                return WX.StorageGetIntSync(key,defaultValue);
+#else
+                return PlayerPrefs.GetInt(key, defaultValue);
+#endif
             }
             catch (Exception e)
             {
@@ -100,8 +113,13 @@ namespace Core.FeiShaMiniGameSdk
         {
             try
             {
+#if WxSdk
+                WX.StorageSetFloatSync(key,value);
+#else
                 PlayerPrefs.SetFloat(key, value);
                 PlayerPrefs.Save();
+#endif
+
             }
             catch (Exception e)
             {
@@ -116,11 +134,11 @@ namespace Core.FeiShaMiniGameSdk
         {
             try
             {
-                if (HasKey(key))
-                {
-                    return PlayerPrefs.GetFloat(key, defaultValue);
-                }
-                return defaultValue;
+#if WxSdk
+                return WX.StorageGetFloatSync(key,defaultValue);
+#else
+                return PlayerPrefs.GetFloat(key, defaultValue);
+#endif
             }
             catch (Exception e)
             {

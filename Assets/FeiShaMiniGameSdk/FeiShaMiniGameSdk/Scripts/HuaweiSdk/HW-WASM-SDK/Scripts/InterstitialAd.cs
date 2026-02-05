@@ -1,5 +1,6 @@
 ﻿#if HuaweiSdk
 using System;
+
 namespace HWWASM
 {
     public class InterstitialAd

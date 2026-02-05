@@ -1,5 +1,6 @@
 #if HuaweiSdk
 using System.Collections.Generic;
+
 namespace HWWASM
 {
     public class RewardedVideoAdFactory

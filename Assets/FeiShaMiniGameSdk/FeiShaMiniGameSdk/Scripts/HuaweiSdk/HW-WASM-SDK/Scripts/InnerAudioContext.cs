@@ -1,8 +1,10 @@
-﻿#if HuaweiSdk
+﻿
+#if HuaweiSdk
 using System;
 using System.Collections;
 using UnityEngine;
 using System.Runtime.InteropServices;
+
 namespace HWWASM
 {
     /// <summary>

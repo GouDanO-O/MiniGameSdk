@@ -68,12 +68,12 @@ namespace Core.FeiShaMiniGameSdk.HuaweiSdk
             _rewardedVideoAd.OnLoad(() =>
             {
                 _rewardedVideoAd.Show();
+                MiniGameSdkManager.AddAdShowCount(EAdType.RewardVideo);
                 ReportAdStatus(EAdCallBackType.ImpressionAd);
             });
             _rewardedVideoAd.OnError((e) =>
             {
                 ReportAdStatus(EAdCallBackType.AdShowError,"error errCode: " + e.errCode + ", errMsg: " + e.errMsg);
-                DisposeAd();
             });
             _rewardedVideoAd.OnClose((res) =>
             {
@@ -124,10 +124,14 @@ namespace Core.FeiShaMiniGameSdk.HuaweiSdk
 
         public override void DisposeAd()
         {
-            _rewardedVideoAd.OffLoad();
-            _rewardedVideoAd.OffError();
-            _rewardedVideoAd.OffClose();
-            _rewardedVideoAd = null;
+            if (_rewardedVideoAd != null)
+            {
+                _rewardedVideoAd.OffLoad();
+                _rewardedVideoAd.OffError();
+                _rewardedVideoAd.OffClose();
+                _rewardedVideoAd = null;
+            }
+
             _rewardCallBack = null;
             if (_huaweiPlatformSdk.GetPlatformData().PlatformConfigData.WillShowInterstitialWhenRewardVideoShowEnd)
             {

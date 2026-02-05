@@ -1,6 +1,7 @@
 #if HuaweiSdk
 using System.Collections.Generic;
 using UnityEngine;
+
 namespace HWWASM
 {
     public class DownloadTaskFactory

@@ -1,6 +1,7 @@
 ﻿#if HuaweiSdk
 using HWWASM;
 using UnityEngine;
+
 namespace Core.FeiShaMiniGameSdk.HuaweiSdk
 {
     public class HuaweiInterstitialAd : BasePlatformAd
@@ -48,6 +49,7 @@ namespace Core.FeiShaMiniGameSdk.HuaweiSdk
             _interstitialAd.OnLoad(() =>
             {
                 _interstitialAd.Show();
+                MiniGameSdkManager.AddAdShowCount(EAdType.Interstitial);
                 ReportAdStatus(EAdCallBackType.ImpressionAd);
             });
             

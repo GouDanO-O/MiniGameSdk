@@ -1,10 +1,14 @@
 ﻿using System;
-using Core.FeiShaMiniGameSdk.Interface;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 #if HuaweiSdk
 using Core.FeiShaMiniGameSdk.HuaweiSdk;
 #elif WxSdk
-
+using Core.FeiShaMiniGameSdk.WxSdk;
 #endif
+using Core.FeiShaMiniGameSdk.Interface;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Core.FeiShaMiniGameSdk
 {
@@ -15,7 +19,7 @@ namespace Core.FeiShaMiniGameSdk
     /// 如果需要,就先展示,同意隐私协议后,下发事件,进行登录
     /// 如果不需要或者已经同意了隐私协议,那么就直接进行登录
     /// </summary>
-    public static class MiniGameSdkManager 
+    public static class MiniGameSdkManager
     {
         private static EMiniGamePlatformType _curPlatformType = EMiniGamePlatformType.Unknown;
         
@@ -31,7 +35,7 @@ namespace Core.FeiShaMiniGameSdk
         public static EMiniGamePlatformType CurrentPlatform => _curPlatformType;
 
         #region 初始化
-        
+
         /// <summary>
         /// 初始化SDK
         /// </summary>
@@ -85,21 +89,21 @@ namespace Core.FeiShaMiniGameSdk
         private static IPlatformSdk CreatePlatformSdk(EMiniGamePlatformType platformType)
         {
             _curPlatformType = platformType;
-            if (platformType == EMiniGamePlatformType.WeChat)
+            switch (platformType)
             {
-                
-            }
-            else if (platformType == EMiniGamePlatformType.Huawei)
-            {
+                case EMiniGamePlatformType.Huawei:
 #if HuaweiSdk
-                           return new HuaweiPlatformSdk();     
+                    return new HuaweiPlatformSdk();
 #endif
+                    break;
+                case EMiniGamePlatformType.WeChat:
+#if WxSdk
+                    return new WxPlatformSdk();
+#endif
+                    break;
+                default:
+                    return null;
             }
-            else
-            {
-                return null;
-            }
-            
             return null;
         }
         
@@ -120,10 +124,18 @@ namespace Core.FeiShaMiniGameSdk
         /// </summary>
         private static void RegisterEvent()
         {
-            GlobalEvents.On(SdkEventNames.SdkInitOverTryLogin, Login);
+            GlobalEvents.On(SdkEventNames.SdkInitOverTryLogin, ()=>
+            {
+                LogUtility.Log("[Event] SdkInitOverTryLogin 触发");
+                Login();
+            });
             GlobalEvents.On(SdkEventNames.SdkLoginOverAndStartConnectToServer, ConnectToServer);
             GlobalEvents.On<string>(SdkEventNames.SdkCompleteInitOver, (data) => { CompleteInitOver(data); });
-            GlobalEvents.On(SdkEventNames.AgreePrivacy, Login);
+            GlobalEvents.On(SdkEventNames.AgreePrivacy, () =>
+            {
+                LogUtility.Log("[Event] AgreePrivacy 触发");
+                Login();
+            });
             GlobalEvents.On(SdkEventNames.DisagreePrivacy, ExitGame);
             GlobalEvents.On(SdkEventNames.TryExitGame, ExitGame);
         }
@@ -144,12 +156,13 @@ namespace Core.FeiShaMiniGameSdk
         /// <param name="netJson"></param>
         private static void CompleteInitOver(string netJson)
         {
+            
             _initState = EInitState.Initialized;
             _platformSdk.CompleteInitOver(netJson);
             //SceneManager.LoadScene("GameTester");
         }
         
-        #region 广告
+        #region IAA
         /// <summary>
         /// 获取SDK配置
         /// </summary>
@@ -212,6 +225,45 @@ namespace Core.FeiShaMiniGameSdk
         
         #endregion
 
+        #region IAP
+
+        /// <summary>
+        /// 购买商品
+        /// </summary>
+        /// <param name="productId"></param>
+        /// <param name="callback"></param>
+        public static void PurchasingIap(string productId, Action<bool> callback)
+        {
+            if (_initState != EInitState.Initialized)
+            {
+                return;
+            }
+            _platformSdk.PurchasingIap(productId, callback);
+        }
+        
+        /// <summary>
+        /// 正式进入游戏时调用
+        /// 用来获取所有补单成功的订单号列表
+        /// 防止有订单用户购买了,但是没下发奖励
+        /// </summary>
+        /// <returns></returns>
+        public static List<string> GetReconsumeErrorOrders()
+        {
+            if (_initState != EInitState.Initialized)
+            {
+                return null;
+            }
+            
+            return _platformSdk.GetReconsumeErrorOrders();
+        }
+
+        #endregion
+
+        public static void AddAdShowCount(EAdType adType)
+        {
+            _platformSdk.AddAdShowCount(adType);
+        }
+        
         private static void ExitGame()
         {
             _platformSdk.ExitGame();

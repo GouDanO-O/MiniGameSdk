@@ -24,14 +24,18 @@ namespace Core.FeiShaMiniGameSdk.HuaweiSdk
         private HuaweiRewardVideoAd _huaweiRewardVideoAd;
 
         private HuaweiMultipleRewardVideoAd _huaweiMultipleRewardVideoAd;
-
-        private Dictionary<EAdType, int> _curAdShowCountDict = new Dictionary<EAdType, int>();
-
-        private int _curLoginParameterCount = 0;
-
+        
         public HuaweiPlatformSdk()
         {
             _huaweiPlatformData = new HuaweiPlatformData();
+        }
+
+       protected override int LoginProgressCount
+        {
+            get
+            {
+                return 2;
+            }
         }
 
         #region 初始化
@@ -155,14 +159,7 @@ namespace Core.FeiShaMiniGameSdk.HuaweiSdk
             QG.GetSystemInfo(getSystemInfoOption);
         }
 
-        protected void AddLoginParameterCount()
-        {
-            _curLoginParameterCount++;
-            if (_curLoginParameterCount == 2)
-            {
-                GlobalEvents.Emit(SdkEventNames.SdkLoginOverAndStartConnectToServer);
-            }
-        }
+        
 
         public override bool WillShowPrivacyThenInit()
         {
@@ -292,7 +289,7 @@ namespace Core.FeiShaMiniGameSdk.HuaweiSdk
             }
         }
 
-        public bool CantAutoShow(EAdType adType)
+        protected override bool CantAutoShow(EAdType adType)
         {
             if (_curAdShowCountDict.ContainsKey(adType))
             {

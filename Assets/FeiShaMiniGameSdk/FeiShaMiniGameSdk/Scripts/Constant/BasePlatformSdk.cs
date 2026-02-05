@@ -20,6 +20,12 @@ namespace Core.FeiShaMiniGameSdk
         /// 平台类型
         /// </summary>
         public EMiniGamePlatformType PlatformType =>MiniGameSdkManager.CurrentPlatform;
+
+        protected abstract int LoginProgressCount { get; }
+        
+        protected Dictionary<EAdType, int> _curAdShowCountDict = new Dictionary<EAdType, int>();
+
+        protected int _curLoginParameterCount = 0;
         
         /// <summary>
         /// SDK配置
@@ -107,9 +113,20 @@ namespace Core.FeiShaMiniGameSdk
                 { "localId", sdkConfig.LocalId },
                 { "ot", sdkConfig.OpenCount.ToString() },
                 { "sdkVersion", sdkConfig.SdkVersion },
-                { "platform", PlatformType.ToString() }
+                { "platform", PlatformType.ToString().ToLower() }
             };
         }
+        
+        protected void AddLoginParameterCount()
+        {
+            _curLoginParameterCount++;
+            if (_curLoginParameterCount == LoginProgressCount)
+            {
+                GlobalEvents.Emit(SdkEventNames.SdkLoginOverAndStartConnectToServer);
+            }
+        }
+
+        protected abstract bool CantAutoShow(EAdType adType);
         
         /// <summary>
         /// 字典转JSON字符串
@@ -133,6 +150,11 @@ namespace Core.FeiShaMiniGameSdk
             
         }
 
+        public virtual void AddAdShowCount(EAdType adType)
+        {
+            
+        }
+
         /// <summary>
         /// 退出游戏
         /// </summary>
@@ -148,6 +170,23 @@ namespace Core.FeiShaMiniGameSdk
         /// </summary>
         public abstract void ShareThisGame();
 
+        public virtual void PurchasingIap(string productId, Action<bool> callback)
+        {
+            
+        }
+
+        public abstract List<string> GetReconsumeErrorOrders();
+
+        public virtual void RestorePurchases(Action<List<string>> callback)
+        {
+            
+        }
+
+        public virtual void ConsumePurchases(string productId, Action<bool> callback)
+        {
+            
+        }
+
         #endregion
 
         #region 广告
@@ -155,6 +194,11 @@ namespace Core.FeiShaMiniGameSdk
         public abstract bool WillShowPrivacyThenInit();
 
         public virtual void ShowBanner(bool isAutoShow)
+        {
+            
+        }
+
+        public virtual void ShowNativeInterstitial(bool isAutoShow)
         {
             
         }

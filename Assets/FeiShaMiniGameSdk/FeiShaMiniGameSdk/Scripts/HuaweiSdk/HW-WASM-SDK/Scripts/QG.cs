@@ -1,6 +1,7 @@
 ﻿#if HuaweiSdk
 using System;
 using UnityEngine;
+
 namespace HWWASM
 {
     /// <summary>

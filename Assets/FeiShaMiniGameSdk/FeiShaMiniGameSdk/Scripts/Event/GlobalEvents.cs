@@ -205,6 +205,12 @@ namespace Core.FeiShaMiniGameSdk
         /// 不同意隐私协议
         /// </summary>
         public const string DisagreePrivacy = "DisagreePrivacy";
+
+        /// <summary>
+        /// 重新消耗已支付且未消耗的订单
+        /// 发送事件时会携带商品的ID,请根据商品去进行筛选对应的商品去进行下发奖励
+        /// </summary>
+        public const string ReconsumeErrorOrders = "ReconsumeErrorOrders";
         /// <summary>
         /// 尝试退出游戏
         /// </summary>

@@ -1,4 +1,7 @@
 using UnityEngine;
+#if WxSdk
+using WeChatWASM;
+#endif
 
 namespace Core.FeiShaMiniGameSdk
 {
@@ -17,7 +20,12 @@ namespace Core.FeiShaMiniGameSdk
         {
             if (_showLog)
             {
+#if WxSdk
+                WX.WriteLog(message);
+#else
                 Debug.Log($"{message}");
+#endif
+
             }
         }
 
@@ -25,13 +33,23 @@ namespace Core.FeiShaMiniGameSdk
         {
             if (_showLog)
             {
+#if WxSdk
+                WX.WriteWarn(message);
+#else
                 Debug.LogWarning($"{message}");
+#endif
+
             }
         }
 
         public static void LogError(string message)
         {
+#if WxSdk
+            WX.WriteWarn(message);
+#else
             Debug.LogError($"{message}");
+#endif
+
         }
     }
 }

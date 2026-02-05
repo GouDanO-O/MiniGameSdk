@@ -1,6 +1,7 @@
 ﻿#if HuaweiSdk
 using HWWASM;
 using UnityEngine;
+
 namespace Core.FeiShaMiniGameSdk.HuaweiSdk
 {
     public class HuaweiBannerAd : BasePlatformAd

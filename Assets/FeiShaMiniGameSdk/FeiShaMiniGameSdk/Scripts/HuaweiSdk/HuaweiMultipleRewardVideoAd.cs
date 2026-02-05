@@ -2,6 +2,7 @@
 using System;
 using HWWASM;
 using UnityEngine;
+
 namespace Core.FeiShaMiniGameSdk.HuaweiSdk
 {
     /// <summary>

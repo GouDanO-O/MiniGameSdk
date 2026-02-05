@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Core.FeiShaMiniGameSdk
 {
@@ -30,9 +31,19 @@ namespace Core.FeiShaMiniGameSdk
         public bool EnableLog { get; set; } = true;
         
         /// <summary>
-        /// 请求超时时间（秒）
+        /// 支付公钥
         /// </summary>
-        public int RequestTimeout { get; set; } = 10;
+        public string PublicKey { get; set; }
+        
+        /// <summary>
+        /// 商品ID
+        /// </summary>
+        public Dictionary<int,List<string>> ProductIds { get; set; }
+        
+        /// <summary>
+        /// 反向商品ID 的价格索引
+        /// </summary>
+        public Dictionary<string, int> ProductIdToPriceType { get; set; }
         
         /// <summary>
         /// 广告配置

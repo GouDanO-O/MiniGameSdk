@@ -1,7 +1,7 @@
 ﻿#if HuaweiSdk
 using HWWASM;
 #elif WxSdk
-
+            
 #endif
 
 
@@ -18,7 +18,7 @@ namespace Core.FeiShaMiniGameSdk
             };
             QG.OpenDeeplink(openDeeplinkOption);
 #elif WxSdk
-
+            
 #endif
 
         }

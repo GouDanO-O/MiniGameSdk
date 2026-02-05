@@ -1,6 +1,4 @@
-﻿
-#if HuaweiSdk
-
+﻿#if HuaweiSdk
 using System;
 using System.Collections.Generic;
 using Core.FeiShaMiniGameSdk.Interface;
@@ -8,6 +6,7 @@ using Core.FeiShaMiniGameSdk.Net;
 using HWWASM;
 using UnityEngine;
 using Random = UnityEngine.Random;
+
 namespace Core.FeiShaMiniGameSdk.HuaweiSdk
 {
     public class HuaweiPlatformData : BasePlatformData
@@ -109,6 +108,24 @@ namespace Core.FeiShaMiniGameSdk.HuaweiSdk
         public BasePlatformData.AdDataConfig addata;
         
         public HuaweiPlatformConfigData config;
+        
+        public HuaweiIapData iapData;
+    }
+
+    [Serializable]
+    public class HuaweiIapData
+    {
+        public string publicKey;
+        
+        public HuaweiCommodityData[] productIds;
+    }
+
+    [Serializable]
+    public class HuaweiCommodityData
+    {
+        public int priceType;
+
+        public string commodityId;
     }
     
     [Serializable]

@@ -34,7 +34,7 @@ namespace Core.FeiShaMiniGameSdk
             GetRelyComponent();
             RegisterEvent();
             
-            MiniGameSdkManager.InitAsync("114738035","com.game.tgsnn.rg.huawei","1.0.0");;
+            MiniGameSdkManager.InitAsync("114203847","com.game.ttxfd.rg.huawei","1.0.0");
         }
 
         /// <summary>
