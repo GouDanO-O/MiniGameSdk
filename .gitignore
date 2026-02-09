@@ -9,3 +9,8 @@
 /Logs
 /obj
 /ProjectSettings
+/Assets/WX-WASM-SDK-V2.meta
+/Assets/WX-WASM-SDK-V2/Runtime.meta
+/Assets/WX-WASM-SDK-V2/Runtime/Plugins.meta
+/Assets/WX-WASM-SDK-V2/Runtime/Plugins/wx-runtime.dll
+/Assets/WX-WASM-SDK-V2/Runtime/Plugins/wx-runtime.dll.meta
