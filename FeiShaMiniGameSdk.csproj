@@ -41,81 +41,58 @@
     <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
   </PropertyGroup>
   <ItemGroup>
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Runtime\Plugins\LitJson.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Runtime\Plugins\wx-runtime-editor.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Runtime\Plugins\Unity.FontABTool.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Runtime\Plugins\wx-runtime.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Runtime\Plugins\wx-perf.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\AssetsTools.NET.Texture.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\AssetsTools.NET.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\AssetRipper.TextureDecoder.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\wx-editor.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\System.Text.Encoding.CodePages.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\System.Buffers.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\Mono.Cecil.Rocks.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\System.Runtime.CompilerServices.Unsafe.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\Mono.Cecil.Mdb.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\System.Numerics.Vectors.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\SixLabors.ImageSharp.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\System.Memory.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\wxlog.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\Mono.Cecil.Pdb.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\System.Half.dll" />
-    <Analyzer Include="D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\TextureEditor\Release\Mono.Cecil.dll" />
-  </ItemGroup>
-  <ItemGroup>
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Utils\HyperlinkText.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Utils\CoroutineRunner.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\RewardedVideoAd.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Event\GlobalEvents.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\InnerAudioContextFactory.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\RewardedVideoAdFactory.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\QGSDKManagerHandler.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Constant\SdkConfig.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\BannerAd.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Constant\BasePlatformData.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Utils\LinkUtility.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\InterstitialAd.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\QG.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\FileSystemManager.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Net\Base64Utility.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\PrivacyPanel.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HuaweiPlatformData.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\WxSdk\WxRewardVideoAd.cs" />
      <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Constant\BasePlatformAd.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Net\NetManager.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Interface\IPlatformData.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\DownloadTask.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\WxSdk\WxPlatformData.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\WxSdk\WxPlatformSdk.cs" />
      <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Net\AdHttp.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Utils\StorageUtility.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\QGSDKManagerHandler.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Enums\EInitState.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\PrivacyPanel.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\InnerAudioContextFactory.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Constant\BasePlatformSdk.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Net\Base64Utility.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\QG.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Constant\BasePlatformData.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Net\RC4Utility.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Enums\EAdCallBackType.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\QGModels.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HuaweiPlatformSdk.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Event\GlobalEvents.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\CacheManager.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Utils\HyperlinkText.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Utils\LogUtility.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\DownloadTaskFactory.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\GameTester.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\PlayerPrefs.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\InnerAudioContext.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\WxSdk\WxInterstitialAd.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\FileSystemManager.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\InterstitialAd.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HuaweiMultipleRewardVideoAd.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Utils\CoroutineRunner.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\BannerAd.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\QGCallback.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\NetworkCallback.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Utils\LinkUtility.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Constant\SdkConfig.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Interface\IPlatformSdk.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Interface\IPlatformAd.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HuaweiRewardVideoAd.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HuaweiBannerAd.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HuaweiInterstitialAd.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Utils\UnityMainThreadDispatcher.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\WxSdk\WxNativeInterstitialAd.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\RewardedVideoAd.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HuaweiPlatformData.cs" />
      <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Enums\EAdType.cs" />
      <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\MiniGameSdkManager.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\PlayerPrefs.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HuaweiRewardVideoAd.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Net\RC4Utility.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Utils\StorageUtility.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HuaweiInterstitialAd.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Net\NetManager.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Enums\EInitState.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Enums\EAdCallBackType.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Interface\IPlatformAd.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Interface\IPlatformData.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\QGModels.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\QGCallback.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\DownloadTask.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Constant\BasePlatformSdk.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Utils\LogUtility.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\CacheManager.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\InnerAudioContext.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Interface\IPlatformSdk.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Utils\UnityMainThreadDispatcher.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HuaweiPlatformSdk.cs" />
+     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\RewardedVideoAdFactory.cs" />
      <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Enums\EMiniGamePlatformType.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\GameTester.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HuaweiMultipleRewardVideoAd.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HuaweiBannerAd.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\NetworkCallback.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk\HW-WASM-SDK\Scripts\DownloadTaskFactory.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\WxSdk\WxNativeInterstitialAd.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\WxSdk\WxPlatformSdk.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\WxSdk\WxPlatformData.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\WxSdk\WxRewardVideoAd.cs" />
-     <Compile Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\WxSdk\WxInterstitialAd.cs" />
      <Folder Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Constant" />
      <Folder Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\Interface" />
      <Folder Include="Assets\FeiShaMiniGameSdk\FeiShaMiniGameSdk\Scripts\HuaweiSdk" />
@@ -381,20 +358,8 @@
      <Reference Include="UnityEditor.WindowsStandalone.Extensions">
      <HintPath>E:\UnityDownload\UnityEditor\2021.3.30f1c1\Editor\Data\PlaybackEngines\WindowsStandaloneSupport\UnityEditor.WindowsStandalone.Extensions.dll</HintPath>
      </Reference>
-     <Reference Include="Unity.Plastic.Newtonsoft.Json">
-     <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.collab-proxy@2.0.7\Lib\Editor\PlasticSCM\Unity.Plastic.Newtonsoft.Json.dll</HintPath>
-     </Reference>
-     <Reference Include="unityplastic">
-     <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.collab-proxy@2.0.7\Lib\Editor\PlasticSCM\unityplastic.dll</HintPath>
-     </Reference>
-     <Reference Include="Unity.Plastic.Antlr3.Runtime">
-     <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.collab-proxy@2.0.7\Lib\Editor\PlasticSCM\Unity.Plastic.Antlr3.Runtime.dll</HintPath>
-     </Reference>
-     <Reference Include="Unity.VisualScripting.YamlDotNet">
-     <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.visualscripting@1.9.0\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
-     </Reference>
-     <Reference Include="Unity.VisualScripting.TextureAssets">
-     <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.visualscripting@1.9.0\Editor\VisualScripting.Core\EditorAssetResources\Unity.VisualScripting.TextureAssets.dll</HintPath>
+     <Reference Include="wx-perf">
+     <HintPath>D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Runtime\Plugins\wx-perf.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.IonicZip">
      <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.visualscripting@1.9.0\Editor\VisualScripting.Core\Dependencies\DotNetZip\Unity.VisualScripting.IonicZip.dll</HintPath>
@@ -402,26 +367,38 @@
      <Reference Include="log4netPlastic">
      <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.collab-proxy@2.0.7\Lib\Editor\PlasticSCM\log4netPlastic.dll</HintPath>
      </Reference>
-     <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
-     <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.visualscripting@1.9.0\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
-     </Reference>
      <Reference Include="ReportGeneratorMerged">
      <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.testtools.codecoverage@1.2.4\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
-     </Reference>
-     <Reference Include="wx-perf">
-     <HintPath>D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Runtime\Plugins\wx-perf.dll</HintPath>
      </Reference>
      <Reference Include="Unity.FontABTool">
      <HintPath>D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Runtime\Plugins\Unity.FontABTool.dll</HintPath>
      </Reference>
+     <Reference Include="Unity.Plastic.Newtonsoft.Json">
+     <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.collab-proxy@2.0.7\Lib\Editor\PlasticSCM\Unity.Plastic.Newtonsoft.Json.dll</HintPath>
+     </Reference>
+     <Reference Include="unityplastic">
+     <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.collab-proxy@2.0.7\Lib\Editor\PlasticSCM\unityplastic.dll</HintPath>
+     </Reference>
      <Reference Include="wx-runtime-editor">
      <HintPath>D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Runtime\Plugins\wx-runtime-editor.dll</HintPath>
+     </Reference>
+     <Reference Include="Unity.VisualScripting.YamlDotNet">
+     <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.visualscripting@1.9.0\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
+     </Reference>
+     <Reference Include="Unity.Plastic.Antlr3.Runtime">
+     <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.collab-proxy@2.0.7\Lib\Editor\PlasticSCM\Unity.Plastic.Antlr3.Runtime.dll</HintPath>
+     </Reference>
+     <Reference Include="Unity.VisualScripting.TextureAssets">
+     <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.visualscripting@1.9.0\Editor\VisualScripting.Core\EditorAssetResources\Unity.VisualScripting.TextureAssets.dll</HintPath>
      </Reference>
      <Reference Include="wx-editor">
      <HintPath>D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Editor\wx-editor.dll</HintPath>
      </Reference>
      <Reference Include="LitJson">
      <HintPath>D:\UnityProject\MiniGameSdk\Assets\WX-WASM-SDK-V2\Runtime\Plugins\LitJson.dll</HintPath>
+     </Reference>
+     <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
+     <HintPath>D:\UnityProject\MiniGameSdk\Library\PackageCache\com.unity.visualscripting@1.9.0\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Android.Types">
      <HintPath>E:\UnityDownload\UnityEditor\2021.3.30f1c1\Editor\Data\PlaybackEngines\AndroidPlayer\Unity.Android.Types.dll</HintPath>
