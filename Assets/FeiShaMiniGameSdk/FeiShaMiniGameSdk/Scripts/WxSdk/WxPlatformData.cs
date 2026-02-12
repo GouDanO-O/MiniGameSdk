@@ -34,6 +34,8 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
                 return;
             }
 
+            MiniGameSdkManager.GetSdkConfig().OAID = loginResponse.data?.oaid;
+
             LogUtility.Log($"广告位数据: {UnityEngine.JsonUtility.ToJson(adData)}");
             if (!string.IsNullOrEmpty(adData.splash))
                 NetAdIds[EAdType.Splash] = adData.splash;
@@ -57,6 +59,8 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
             PlatformConfigData = new WxPlatformConfigData();
             WxLoginResponse loginResponse = JsonUtility.FromJson<WxLoginResponse>(netJson);
             PlatformConfigData = loginResponse?.data?.config;
+            
+     
         }
 
         public int GetAdMaxAutoShowCount(EAdType adType)
@@ -93,6 +97,8 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
 
         public WxPlatformConfigData config;
 
+        public string oaid;
+
         public WxIapData iapData;
     }
 
@@ -118,10 +124,14 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
         public string interstitialMaxCount;
         public string nativeInterstitialMaxCount;
         public string rewardMaxCount;
+        public string nativeInterstitialTopPosition;
+        public string nativeInterstitialWidth;
 
         public int InterstitialMaxCount => ParseInt(interstitialMaxCount);
         public int NativeInterstitialMaxCount => ParseInt(nativeInterstitialMaxCount);
         public int RewardMaxCount => ParseInt(rewardMaxCount);
+        public  int NativeInterstitialTopPosition => ParseInt(nativeInterstitialTopPosition);
+        public int  NativeInterstitialWidth => ParseInt(nativeInterstitialWidth);
 
         private static int ParseInt(string value, int defaultValue = 0)
         {

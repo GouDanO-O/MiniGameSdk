@@ -126,7 +126,8 @@ MiniGameSdkManager.PurchasingIap("CommodityA", (purchaseIsSuccess) =>
 
 `MiniGameSdkManager.Instance.AddToShortCut();`
 
-6.打包参照https://gitee.com/petal-gaming-services/UnityToQuickGame/blob/main/doc/%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E5%8F%91%E5%B8%83WebGL%E9%A1%B9%E7%9B%AE.md如下链接
+6.打包参照如下链接
+https://gitee.com/petal-gaming-services/UnityToQuickGame/blob/main/doc/%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E5%8F%91%E5%B8%83WebGL%E9%A1%B9%E7%9B%AE.md
 
 7.签名证书用压缩包中提供的
 

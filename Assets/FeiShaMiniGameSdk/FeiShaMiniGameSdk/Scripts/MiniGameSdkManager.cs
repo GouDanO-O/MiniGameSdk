@@ -264,6 +264,27 @@ namespace Core.FeiShaMiniGameSdk
             _platformSdk.AddAdShowCount(adType);
         }
         
+        public static void AddAdShowCount(string adType)
+        {
+            if (adType == nameof(EAdType.Banner))
+            {
+                _platformSdk.AddAdShowCount(EAdType.Banner);
+            }
+            else if (adType == nameof(EAdType.Interstitial))
+            {
+                _platformSdk.AddAdShowCount(EAdType.Interstitial);
+            }
+            else if (adType == nameof(EAdType.RewardVideo))
+            {
+                _platformSdk.AddAdShowCount(EAdType.RewardVideo);
+            }
+            else if (adType == nameof(EAdType.NativeInterstitial))
+            {
+                _platformSdk.AddAdShowCount(EAdType.NativeInterstitial);
+            }
+
+        }
+        
         private static void ExitGame()
         {
             _platformSdk.ExitGame();

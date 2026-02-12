@@ -7,6 +7,6 @@
         Banner,
         Interstitial,
         NativeInterstitial,
-        RewardVideo,
+        RewardVideo
     }
 }

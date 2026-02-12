@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: MiniGameConfig
   m_EditorClassIdentifier: 
   ProjectConf:
-    projectName: 
-    Appid: 
+    projectName: "\u8111\u6D1E\u4E13\u5BB6"
+    Appid: wxa493c251e8aecf8e
     CDN: 
-    assetLoadType: 0
-    compressDataPackage: 0
+    assetLoadType: 1
+    compressDataPackage: 1
     VideoUrl: 
-    relativeDST: 
-    DST: D:\UnityProject\MiniGameSdk\
+    relativeDST: F:/WxProject/Unity/NaoDongZhuanJia
+    DST: F:/WxProject/Unity/NaoDongZhuanJia
     StreamCDN: 
     bundleHashLength: 32
     bundlePathIdentifier: StreamingAssets;
@@ -48,18 +48,18 @@ MonoBehaviour:
     PreloadWXFont: 0
     disableMultiTouch: 0
   CompileOptions:
-    DevelopBuild: 0
+    DevelopBuild: 1
     AutoProfile: 0
     ScriptOnly: 0
     Il2CppOptimizeSize: 1
     profilingFuncs: 1
     Webgl2: 0
-    fbslim: 0
+    fbslim: 1
     DeleteStreamingAssets: 1
     ProfilingMemory: 0
     CleanBuild: 0
     CustomNodePath: 
-    autoAdaptScreen: 0
+    autoAdaptScreen: 1
     showMonitorSuggestModal: 1
     enableProfileStats: 0
     enableRenderAnalysis: 0

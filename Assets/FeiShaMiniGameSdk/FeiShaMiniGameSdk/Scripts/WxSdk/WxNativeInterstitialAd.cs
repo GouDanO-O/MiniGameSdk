@@ -1,4 +1,5 @@
 #if WxSdk
+using Core.FeiShaMiniGameSdk.Interface;
 using WeChatWASM;
 
 namespace Core.FeiShaMiniGameSdk.WxSdk
@@ -7,6 +8,13 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
     {
         private WXCustomAd _wxCustomAd;
         
+        private WxPlatformSdk _platformSdk;
+
+        public WxNativeInterstitialAd(WxPlatformSdk platformSdk)
+        {
+            _platformSdk = platformSdk;
+        }
+
         protected override string adType
         {
             get
@@ -14,7 +22,7 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
                 return EAdType.NativeInterstitial.ToString();
             }
         }
-
+        
         public override void ShowAd(string adId)
         {
             base.ShowAd(adId);
@@ -23,13 +31,13 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
                 _wxCustomAd = new WXCustomAd(adId,new CustomStyle()
                 {
                     left = 10,
-                    top = 75,
-                    width = 375,
+                    top = _platformSdk.GetWxPlatformData().PlatformConfigData.NativeInterstitialTopPosition,
+                    width = _platformSdk.GetWxPlatformData().PlatformConfigData.NativeInterstitialWidth,
                 });
             
                 _wxCustomAd.OnLoad((data) =>
                 {
-                    _wxCustomAd.Show((data) =>
+                    _wxCustomAd.Show((successData) =>
                     {
                         ReportAdStatus(EAdCallBackType.ImpressionAd);
                     }, (failed) =>
@@ -49,8 +57,6 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
                     ReportAdStatus(EAdCallBackType.AdShowError,data.errMsg);
                 });
             }
-            
-           
         }
     }
 }

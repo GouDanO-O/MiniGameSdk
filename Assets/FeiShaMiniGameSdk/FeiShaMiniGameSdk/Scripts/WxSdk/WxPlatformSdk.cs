@@ -1,6 +1,7 @@
 #if WxSdk
 using System;
 using System.Collections.Generic;
+using Core.FeiShaMiniGameSdk.Net;
 using WeChatWASM;
 
 namespace Core.FeiShaMiniGameSdk.WxSdk
@@ -25,16 +26,59 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
 
         protected override void InitSdkInternal()
         {
+            if (WillShowPrivacyThenInit())
+            {
+                GlobalEvents.Emit(SdkEventNames.ShowPrivacy);
+            }
+            else
+            {
+                GlobalEvents.Emit(SdkEventNames.SdkInitOverTryLogin);
+            }
+        }
+        
+        protected override void SdkLoginInternal()
+        {
             _curLoginParameterCount = 0;
             WX.InitSDK((int code) =>
             {
-                
+                NetManager.Instance.ConnectWithBackLogin(
+                    DictToJson(SerializeConnectWithBackData(code)),
+                    (response) =>
+                    {
+                        LogUtility.Log("登录成功: " + response);
+                        GlobalEvents.Emit(SdkEventNames.SdkCompleteInitOver, response);
+                    },
+                    (error) =>
+                    {
+                        LogUtility.LogError("登录失败: " + error);
+                    });
             });
         }
 
         public override void ConnectToServer()
         {
+        }
+
+        protected Dictionary<string, string> SerializeConnectWithBackData(int code)
+        {
+            var sdkConfig = MiniGameSdkManager.GetSdkConfig();
             
+            return new Dictionary<string, string>
+            {
+                { "code", code.ToString() },
+                { "scene", "" },
+                { "clickid", "" },
+                { "appVersion", sdkConfig.AppVersion },
+                { "brand", "" },
+                { "packageName", sdkConfig.PackageName },
+                { "appId", sdkConfig.AppId },
+                { "playerId", sdkConfig.PlayerId },
+                { "oaid", sdkConfig.OAID },
+                { "localId", sdkConfig.LocalId },
+                { "ot", sdkConfig.OpenCount.ToString() },
+                { "sdkVersion", sdkConfig.SdkVersion },
+                { "platform", PlatformType.ToString().ToLower() }
+            };
         }
 
         protected bool CanIUseThis(string methodName)
@@ -54,7 +98,13 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
 
         public override void ExitGame()
         {
-            
+            WX.ExitMiniProgram(new ExitMiniProgramOption()
+            {
+                success =
+                {
+                    
+                }
+            });
         }
 
         public override void AddToShortCut()
@@ -64,17 +114,16 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
 
         public override void ShareThisGame()
         {
-            
+            WX.ShareAppMessage(new ShareAppMessageOption()
+            {
+                imageUrl = "",
+                title =  ""
+            });
         }
 
         public override List<string> GetReconsumeErrorOrders()
         {
             return null;
-        }
-
-        protected override void SdkLoginInternal()
-        {
-            
         }
         
         protected override bool CantAutoShow(EAdType adType)
@@ -93,6 +142,15 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
             }
 
             return false;
+        }
+
+        public override void CompleteInitOver(string netJson)
+        {
+            base.CompleteInitOver(netJson);
+            this._wxPlatformData.AnalysisAdData(netJson);
+            this._wxInterstitialAd = new WxInterstitialAd();
+            this._wxNativeInterstitialAd = new WxNativeInterstitialAd(this);
+            this._wxRewardVideoAd = new WxRewardVideoAd(this);
         }
 
         #region IAA
@@ -137,6 +195,11 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
         }
 
         #endregion
+
+        public WxPlatformData GetWxPlatformData()
+        {
+            return _wxPlatformData;
+        }
     }
 }
 #endif
