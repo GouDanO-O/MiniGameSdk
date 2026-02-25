@@ -1,0 +1,7 @@
+<linker>
+    <assembly fullname="Assembly-CSharp" preserve="all"/>
+    <assembly fullname="Assembly-CSharp">
+        <namespace fullname="Core.FeiShaMiniGameSdk" preserve="all"/>
+        <namespace fullname="Core.FeiShaMiniGameSdk.WxSdk" preserve="all"/>
+    </assembly>
+</linker>
