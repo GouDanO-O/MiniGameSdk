@@ -42,6 +42,9 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
 
             if (!string.IsNullOrEmpty(adData.banner))
                 NetAdIds[EAdType.Banner] = adData.banner;
+            
+            if (!string.IsNullOrEmpty(adData.nativeInterstitial))
+                NetAdIds[EAdType.NativeInterstitial] = adData.nativeInterstitial;
 
             if (!string.IsNullOrEmpty(adData.interstitial))
                 NetAdIds[EAdType.Interstitial] = adData.interstitial;

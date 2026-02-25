@@ -15,26 +15,20 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
                 return EAdType.Interstitial.ToString();
             }
         }
-        
-        public override void ShowAd(string adId)
+
+        public void PreloadAd(string temAdId)
         {
-            base.ShowAd(adId);
+            this.adId = temAdId;
             if (_wxInterstitialAd == null)
             {
                 _wxInterstitialAd = WX.CreateInterstitialAd(new WXCreateInterstitialAdParam()
                 {
-                    adUnitId = adId
+                    adUnitId = temAdId
                 });
             
                 _wxInterstitialAd.OnLoad((data) =>
                 {
-                    _wxInterstitialAd.Show((data) =>
-                    {
-                        ReportAdStatus(EAdCallBackType.ImpressionAd);
-                    }, (failed) =>
-                    {
-                        _wxInterstitialAd.Load();
-                    });
+
                 });
             
                 _wxInterstitialAd.OnClose(() =>
@@ -47,8 +41,19 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
                     ReportAdStatus(EAdCallBackType.AdShowError,data.errMsg);
                 });
             }
+        }
+        
+        public override void ShowAd(string adId)
+        {
+            base.ShowAd(adId);
             
-            _wxInterstitialAd.Load();
+            _wxInterstitialAd.Show((data) =>
+            {
+                ReportAdStatus(EAdCallBackType.ImpressionAd);
+            }, (failed) =>
+            {
+                _wxInterstitialAd.Load();
+            });
         }
     }
 }

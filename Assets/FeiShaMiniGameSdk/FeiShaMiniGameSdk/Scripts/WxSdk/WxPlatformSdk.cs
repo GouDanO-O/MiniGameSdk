@@ -152,6 +152,9 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
             this._wxInterstitialAd = new WxInterstitialAd();
             this._wxNativeInterstitialAd = new WxNativeInterstitialAd(this);
             this._wxRewardVideoAd = new WxRewardVideoAd();
+            
+            this._wxInterstitialAd.PreloadAd(_wxPlatformData.GetAdId(EAdType.Interstitial));
+            this._wxRewardVideoAd.PreloadAd(_wxPlatformData.GetAdId(EAdType.RewardVideo));
         }
 
         #region IAA

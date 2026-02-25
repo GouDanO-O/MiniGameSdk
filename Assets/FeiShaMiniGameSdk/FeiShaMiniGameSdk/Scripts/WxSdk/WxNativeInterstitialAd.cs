@@ -1,4 +1,5 @@
 #if WxSdk
+using System;
 using Core.FeiShaMiniGameSdk.Interface;
 using WeChatWASM;
 
@@ -9,6 +10,14 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
         private WXCustomAd _wxCustomAd;
         
         private WxPlatformSdk _platformSdk;
+        
+        private bool _isShowingAd = false;
+
+        private Action<WXADLoadResponse> _onCustomAdLoadAction;
+
+        private Action _onCustomAdCloseAction;
+        
+        private Action<WXADErrorResponse> _onCustomAdErrorAction;
 
         public WxNativeInterstitialAd(WxPlatformSdk platformSdk)
         {
@@ -26,49 +35,77 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
         public override void ShowAd(string adId)
         {
             base.ShowAd(adId);
-            if (_wxCustomAd == null)
-            {
-                int top = _platformSdk.GetWxPlatformData().PlatformConfigData.NativeInterstitialTopPosition;
-                int width = _platformSdk.GetWxPlatformData().PlatformConfigData.NativeInterstitialWidth;
-                _wxCustomAd = WX.CreateCustomAd(new WXCreateCustomAdParam()
-                {
-                    adUnitId = adId,
-                    style = new CustomStyle()
-                    {
-                        left = 10,
-                        top = top,
-                        width = width,
-                    },
-                });
-                
-                LogUtility.Log("宽高:"+top+"--"+width);
+            if(_isShowingAd)
+                return;
             
-                _wxCustomAd.OnLoad((data) =>
+            this.DisposeAd();
+            
+            int top = _platformSdk.GetWxPlatformData().PlatformConfigData.NativeInterstitialTopPosition;
+            int width = _platformSdk.GetWxPlatformData().PlatformConfigData.NativeInterstitialWidth;
+            _wxCustomAd = WX.CreateCustomAd(new WXCreateCustomAdParam()
+            {
+                adUnitId = adId,
+                style = new CustomStyle()
+                {
+                    left = 10,
+                    top = top,
+                    width = width,
+                },
+            });
+                
+            LogUtility.Log("宽高:"+top+"--"+width);
+                
+            _onCustomAdLoadAction = (data) =>
+            {
+                if (_wxCustomAd != null)
                 {
                     _wxCustomAd.Show((successData) =>
                     {
                         ReportAdStatus(EAdCallBackType.ImpressionAd);
                     }, (failed) =>
                     {
-                        
+                        _isShowingAd = false;
                     });
-                });
-            
-                _wxCustomAd.OnClose(() =>
+                }
+            };
+                
+            _onCustomAdCloseAction = () =>
+            {
+                if (_wxCustomAd != null)
                 {
                     _wxCustomAd.Hide();
-                    ReportAdStatus(EAdCallBackType.CloseAd);
-                });
-            
-                _wxCustomAd.OnError((data) =>
-                {
-                    ReportAdStatus(EAdCallBackType.AdShowError,data.errMsg);
-                });
-            }
+                }
 
-            _wxCustomAd.Show();
+                _isShowingAd = false;
+                ReportAdStatus(EAdCallBackType.CloseAd);
+            };
+                
+            _onCustomAdErrorAction = (error) =>
+            {
+                _isShowingAd = false;
+                ReportAdStatus(EAdCallBackType.AdShowError,error.errMsg);
+            };
+                
+            _wxCustomAd.OnLoad(_onCustomAdLoadAction);
+            _wxCustomAd.OnClose(_onCustomAdCloseAction);
+            _wxCustomAd.OnError(_onCustomAdErrorAction);
+        }
+        
+        public override void DisposeAd()
+        {
+            base.DisposeAd();
+            if (this._wxCustomAd != null)
+            {
+                _wxCustomAd.Hide();
+                _wxCustomAd.OffLoad(_onCustomAdLoadAction);
+                _wxCustomAd.OffClose(_onCustomAdCloseAction);
+                _wxCustomAd.OffError(_onCustomAdErrorAction);
+                _wxCustomAd.Destroy();
+                _wxCustomAd = null;
+            }
         }
     }
+    
 }
 #endif
 

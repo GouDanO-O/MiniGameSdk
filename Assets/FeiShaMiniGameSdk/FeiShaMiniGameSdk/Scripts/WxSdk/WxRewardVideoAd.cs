@@ -18,26 +18,19 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
             }
         }
 
-        public void ShowAd(Action<bool> callBack, string adId)
+        public void PreloadAd(string temAdId)
         {
-            base.ShowAd(callBack, adId);
-            this._rewardCallBack = callBack;
-
+            this.adId = temAdId;
             if (_rewardVideoAd == null)
             {
                 _rewardVideoAd = WX.CreateRewardedVideoAd(new WXCreateRewardedVideoAdParam()
                 {
-                    adUnitId = adId
+                    adUnitId = temAdId
                 });
             
                 _rewardVideoAd.OnLoad((data) =>
                 {
-                    _rewardVideoAd.Show((data) =>
-                    {
-                        ReportAdStatus(EAdCallBackType.ImpressionAd);
-                    }, (failed) =>
-                    {
-                    });
+                    
                 });
             
                 _rewardVideoAd.OnClose((data) =>
@@ -57,8 +50,20 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
                     ReportAdStatus(EAdCallBackType.AdShowError,data.errMsg);
                 });
             }
+        }
+
+        public void ShowAd(Action<bool> callBack, string adId)
+        {
+            base.ShowAd(callBack, adId);
+            this._rewardCallBack = callBack;
             
-            _rewardVideoAd.Load();
+            _rewardVideoAd.Show((data) =>
+            {
+                ReportAdStatus(EAdCallBackType.ImpressionAd);
+            }, (failed) =>
+            {
+                _rewardVideoAd.Load();
+            });
         }
         
         public override void ReportAdStatus(EAdCallBackType callBackType)
@@ -93,6 +98,11 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
 
                 DisposeAd();
             }
+        }
+
+        public override void DisposeAd()
+        {
+            base.DisposeAd();
         }
     }
 }
