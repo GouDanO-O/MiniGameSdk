@@ -1,7 +1,9 @@
-﻿using Core.FeiShaMiniGameSdk.Interface;
+﻿using System;
+using Core.FeiShaMiniGameSdk.Interface;
 using Core.FeiShaMiniGameSdk.Net;
+#if WxSdk
 using Core.FeiShaMiniGameSdk.WxSdk;
-
+#endif
 namespace Core.FeiShaMiniGameSdk
 {
     public abstract class BasePlatformAd : IPlatformAd
@@ -13,6 +15,15 @@ namespace Core.FeiShaMiniGameSdk
         
         public virtual void ShowAd(string adId)
         {
+            LogUtility.Log("尝试展示广告:"+adType);
+            this.adId = adId;
+            LoadAd();
+            RegisterAdEvent();
+        }
+        
+        public virtual void ShowAd(Action<bool> callBack,string adId)
+        {
+            LogUtility.Log("尝试展示广告:"+adType);
             this.adId = adId;
             LoadAd();
             RegisterAdEvent();

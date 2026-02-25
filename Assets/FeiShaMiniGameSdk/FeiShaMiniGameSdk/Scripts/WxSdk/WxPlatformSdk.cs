@@ -26,6 +26,7 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
 
         protected override void InitSdkInternal()
         {
+            this._wxPlatformData = new WxPlatformData();
             if (WillShowPrivacyThenInit())
             {
                 GlobalEvents.Emit(SdkEventNames.ShowPrivacy);
@@ -150,7 +151,7 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
             this._wxPlatformData.AnalysisAdData(netJson);
             this._wxInterstitialAd = new WxInterstitialAd();
             this._wxNativeInterstitialAd = new WxNativeInterstitialAd(this);
-            this._wxRewardVideoAd = new WxRewardVideoAd(this);
+            this._wxRewardVideoAd = new WxRewardVideoAd();
         }
 
         #region IAA

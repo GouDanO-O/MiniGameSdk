@@ -264,6 +264,9 @@ namespace Core.FeiShaMiniGameSdk
         /// </summary>
         private void ClickMultipleRewardVideo()
         {
+            #if WxSdk
+            MiniGameSdkManager.ShowNativeInterstitial();
+            #else
             MiniGameSdkManager.ShowMultipleRewardVideoAd((canGetReward) =>
             {
                 if (canGetReward)
@@ -277,6 +280,7 @@ namespace Core.FeiShaMiniGameSdk
                     ShowMessage("获取多播激励视频奖励失败");
                 }
             },2);
+            #endif
         }
 
         #region 消耗型商品测试

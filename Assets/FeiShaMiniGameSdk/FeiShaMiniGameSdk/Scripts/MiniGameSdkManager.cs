@@ -130,7 +130,10 @@ namespace Core.FeiShaMiniGameSdk
                 Login();
             });
             GlobalEvents.On(SdkEventNames.SdkLoginOverAndStartConnectToServer, ConnectToServer);
-            GlobalEvents.On<string>(SdkEventNames.SdkCompleteInitOver, (data) => { CompleteInitOver(data); });
+            GlobalEvents.On<string>(SdkEventNames.SdkCompleteInitOver, (data) =>
+            {
+                CompleteInitOver(data);
+            });
             GlobalEvents.On(SdkEventNames.AgreePrivacy, () =>
             {
                 LogUtility.Log("[Event] AgreePrivacy 触发");
@@ -156,10 +159,10 @@ namespace Core.FeiShaMiniGameSdk
         /// <param name="netJson"></param>
         private static void CompleteInitOver(string netJson)
         {
-            
+            LogUtility.Log("SDK初始化和登录完毕");
             _initState = EInitState.Initialized;
             _platformSdk.CompleteInitOver(netJson);
-            //SceneManager.LoadScene("GameTester");
+            SceneManager.LoadScene("GameTester");
         }
         
         #region IAA
@@ -179,9 +182,20 @@ namespace Core.FeiShaMiniGameSdk
         {
             if (_initState != EInitState.Initialized)
             {
+                LogUtility.LogError("未初始化");
                 return;
             }
             _platformSdk.ShowBanner(isAutoShow);
+        }
+
+        public static void ShowNativeInterstitial(bool isAutoShow = false)
+        {
+            if (_initState != EInitState.Initialized)
+            {
+                LogUtility.LogError("未初始化");
+                return;
+            }
+            _platformSdk.ShowNativeInterstitial(isAutoShow);
         }
         
         /// <summary>
@@ -191,6 +205,7 @@ namespace Core.FeiShaMiniGameSdk
         {
             if (_initState != EInitState.Initialized)
             {
+                LogUtility.LogError("未初始化");
                 return;
             }
             _platformSdk.ShowInterstitial(isAutoShow);
@@ -203,6 +218,7 @@ namespace Core.FeiShaMiniGameSdk
         {
             if (_initState != EInitState.Initialized)
             {
+                LogUtility.LogError("未初始化");
                 return;
             }
             _platformSdk.ShowRewardVideo(callback,isAutoShow);
@@ -218,6 +234,7 @@ namespace Core.FeiShaMiniGameSdk
         {
             if (_initState != EInitState.Initialized)
             {
+                LogUtility.LogError("未初始化");
                 return;
             }
             _platformSdk.ShowMultipleRewardVideo(callBack, showCount, isAutoShow);

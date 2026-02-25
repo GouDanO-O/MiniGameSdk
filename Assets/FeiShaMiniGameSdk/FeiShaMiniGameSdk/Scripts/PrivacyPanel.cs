@@ -34,7 +34,7 @@ namespace Core.FeiShaMiniGameSdk
             GetRelyComponent();
             RegisterEvent();
             
-            MiniGameSdkManager.InitAsync("wxa493c251e8aecf8e","com.game.yznlw.rg.wx","1.0.0");
+            MiniGameSdkManager.InitAsync("wxa493c251e8aecf8e","com.game.yznlw.rg.wx","1.0.0",EMiniGamePlatformType.WeChat);
         }
 
         /// <summary>

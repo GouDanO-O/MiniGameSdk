@@ -21,7 +21,10 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
             base.ShowAd(adId);
             if (_wxInterstitialAd == null)
             {
-                _wxInterstitialAd = new WXInterstitialAd(adId);
+                _wxInterstitialAd = WX.CreateInterstitialAd(new WXCreateInterstitialAdParam()
+                {
+                    adUnitId = adId
+                });
             
                 _wxInterstitialAd.OnLoad((data) =>
                 {

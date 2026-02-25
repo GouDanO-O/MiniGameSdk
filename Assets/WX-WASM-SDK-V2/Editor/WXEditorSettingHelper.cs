@@ -301,7 +301,7 @@ namespace WeChatWASM
             EditorGUILayout.BeginHorizontal();
             if (GUILayout.Button(new GUIContent("更多配置项"), GUILayout.Width(100), GUILayout.Height(25)))
             {
-                var minigameConfig = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>("Assets/FeiShaMiniGameSdk/Plugins/Wx/WX-WASM-SDK-V2/Editor/MiniGameConfig.asset");
+                var minigameConfig = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>("Assets/WX-WASM-SDK-V2/Editor/MiniGameConfig.asset");
                 Selection.activeObject = minigameConfig;
                 GUIUtility.ExitGUI();
             }

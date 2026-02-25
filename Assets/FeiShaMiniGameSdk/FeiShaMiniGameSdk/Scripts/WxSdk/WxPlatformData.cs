@@ -60,7 +60,7 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
             WxLoginResponse loginResponse = JsonUtility.FromJson<WxLoginResponse>(netJson);
             PlatformConfigData = loginResponse?.data?.config;
             
-     
+            
         }
 
         public int GetAdMaxAutoShowCount(EAdType adType)

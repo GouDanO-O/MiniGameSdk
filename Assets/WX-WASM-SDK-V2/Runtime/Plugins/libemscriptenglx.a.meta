@@ -67,7 +67,7 @@ PluginImporter:
   - first:
       WeixinMiniGame: WeixinMiniGame
     second:
-      enabled: 1
+      enabled: 0
       settings: {}
   userData: 
   assetBundleName: 

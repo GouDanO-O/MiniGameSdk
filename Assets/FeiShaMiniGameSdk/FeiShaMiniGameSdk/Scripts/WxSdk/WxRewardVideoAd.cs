@@ -10,8 +10,6 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
         
         private Action<bool> _rewardCallBack;
         
-        private WxPlatformSdk _wxPlatformSdk;
-        
         protected override string adType
         {
             get
@@ -19,20 +17,18 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
                 return EAdType.RewardVideo.ToString();
             }
         }
-        
-        public WxRewardVideoAd(WxPlatformSdk wxPlatformSdk)
-        {
-            _wxPlatformSdk = wxPlatformSdk;         
-        }
 
         public void ShowAd(Action<bool> callBack, string adId)
         {
-            this.adId = adId;
+            base.ShowAd(callBack, adId);
             this._rewardCallBack = callBack;
 
             if (_rewardVideoAd == null)
             {
-                _rewardVideoAd = new WXRewardedVideoAd(adId);
+                _rewardVideoAd = WX.CreateRewardedVideoAd(new WXCreateRewardedVideoAdParam()
+                {
+                    adUnitId = adId
+                });
             
                 _rewardVideoAd.OnLoad((data) =>
                 {
@@ -41,7 +37,6 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
                         ReportAdStatus(EAdCallBackType.ImpressionAd);
                     }, (failed) =>
                     {
-                        _rewardVideoAd.Load();
                     });
                 });
             

@@ -28,12 +28,20 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
             base.ShowAd(adId);
             if (_wxCustomAd == null)
             {
-                _wxCustomAd = new WXCustomAd(adId,new CustomStyle()
+                int top = _platformSdk.GetWxPlatformData().PlatformConfigData.NativeInterstitialTopPosition;
+                int width = _platformSdk.GetWxPlatformData().PlatformConfigData.NativeInterstitialWidth;
+                _wxCustomAd = WX.CreateCustomAd(new WXCreateCustomAdParam()
                 {
-                    left = 10,
-                    top = _platformSdk.GetWxPlatformData().PlatformConfigData.NativeInterstitialTopPosition,
-                    width = _platformSdk.GetWxPlatformData().PlatformConfigData.NativeInterstitialWidth,
+                    adUnitId = adId,
+                    style = new CustomStyle()
+                    {
+                        left = 10,
+                        top = top,
+                        width = width,
+                    },
                 });
+                
+                LogUtility.Log("宽高:"+top+"--"+width);
             
                 _wxCustomAd.OnLoad((data) =>
                 {
@@ -57,6 +65,8 @@ namespace Core.FeiShaMiniGameSdk.WxSdk
                     ReportAdStatus(EAdCallBackType.AdShowError,data.errMsg);
                 });
             }
+
+            _wxCustomAd.Show();
         }
     }
 }
