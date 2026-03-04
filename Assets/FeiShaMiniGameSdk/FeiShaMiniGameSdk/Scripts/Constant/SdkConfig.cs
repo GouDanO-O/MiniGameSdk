@@ -46,11 +46,6 @@ namespace Core.FeiShaMiniGameSdk
         public Dictionary<string, int> ProductIdToPriceType { get; set; }
         
         /// <summary>
-        /// 广告配置
-        /// </summary>
-        public AdConfig AdSettings { get; set; }
-        
-        /// <summary>
         /// 打开次数
         /// </summary>
         public int OpenCount { get; set; }
@@ -72,26 +67,7 @@ namespace Core.FeiShaMiniGameSdk
         
         public SdkConfig()
         {
-            AdSettings = new AdConfig();
+            
         }
-    }
-    
-    [Serializable]
-    public class AdConfig
-    {
-        /// <summary>
-        /// Banner广告位ID
-        /// </summary>
-        public string BannerId { get; set; }
-        
-        /// <summary>
-        /// 插屏广告位ID
-        /// </summary>
-        public string InterstitialId { get; set; }
-        
-        /// <summary>
-        /// 激励视频广告位ID
-        /// </summary>
-        public string RewardVideoId { get; set; }
     }
 }
