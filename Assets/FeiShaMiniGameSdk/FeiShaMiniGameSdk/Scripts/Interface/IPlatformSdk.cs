@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using JetBrains.Annotations;
 
 namespace Core.FeiShaMiniGameSdk.Interface
 {
@@ -48,7 +49,14 @@ namespace Core.FeiShaMiniGameSdk.Interface
         /// <summary>
         /// 添加桌面
         /// </summary>
-        void AddToShortCut();
+        void AddToShortCut([CanBeNull] Action<bool> callback);
+
+        /// <summary>
+        /// 能否获取添加桌面奖励
+        /// </summary>
+        /// <param name="callback"></param>
+        /// <returns></returns>
+        void CanGetShortCutReward(Action<bool> callback);
 
         /// <summary>
         /// 分享

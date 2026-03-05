@@ -3,6 +3,8 @@ using System;
 using HWWASM;
 #elif WxSdk
 using WeChatWASM;
+#elif TikTokSdk
+using TTSDK;
 #endif
 using UnityEngine;
 
@@ -22,6 +24,8 @@ namespace Core.FeiShaMiniGameSdk
             {
 #if WxSdk
                 WX.StorageSetStringSync(key, value);
+#elif TikTokSdk
+                TT.PlayerPrefs.SetString(key,value);
 #else
                 PlayerPrefs.SetString(key, value);
                 PlayerPrefs.Save();
@@ -43,6 +47,8 @@ namespace Core.FeiShaMiniGameSdk
             {
 #if WxSdk
                 return WX.StorageGetStringSync(key,defaultValue);
+#elif TikTokSdk
+                return TT.PlayerPrefs.GetString(key, defaultValue);
 #else
                 string value = PlayerPrefs.GetString(key, defaultValue);
                 LogUtility.Log($"获取字符串: {key} = {value}");
@@ -70,6 +76,8 @@ namespace Core.FeiShaMiniGameSdk
             {
 #if WxSdk
                 WX.StorageSetIntSync(key,value);
+#elif TikTokSdk
+                TT.PlayerPrefs.SetInt(key, value);
 #else
                 PlayerPrefs.SetInt(key, value);
                 PlayerPrefs.Save();
@@ -91,6 +99,8 @@ namespace Core.FeiShaMiniGameSdk
             {
 #if WxSdk
                 return WX.StorageGetIntSync(key,defaultValue);
+#elif TikTokSdk
+                return TT.PlayerPrefs.GetInt(key, defaultValue);
 #else
                 return PlayerPrefs.GetInt(key, defaultValue);
 #endif
@@ -115,6 +125,8 @@ namespace Core.FeiShaMiniGameSdk
             {
 #if WxSdk
                 WX.StorageSetFloatSync(key,value);
+#elif TikTokSdk
+                TT.PlayerPrefs.SetFloat(key, value);
 #else
                 PlayerPrefs.SetFloat(key, value);
                 PlayerPrefs.Save();
@@ -136,6 +148,8 @@ namespace Core.FeiShaMiniGameSdk
             {
 #if WxSdk
                 return WX.StorageGetFloatSync(key,defaultValue);
+#elif TikTokSdk
+                return TT.PlayerPrefs.GetFloat(key, defaultValue);
 #else
                 return PlayerPrefs.GetFloat(key, defaultValue);
 #endif

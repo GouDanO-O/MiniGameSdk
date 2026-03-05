@@ -7,6 +7,8 @@ using Core.FeiShaMiniGameSdk.HuaweiSdk;
 using Core.FeiShaMiniGameSdk.WxSdk;
 #endif
 using Core.FeiShaMiniGameSdk.Interface;
+using Core.FeiShaMiniGameSdk.TikTokSdk;
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -99,6 +101,11 @@ namespace Core.FeiShaMiniGameSdk
                 case EMiniGamePlatformType.WeChat:
 #if WxSdk
                     return new WxPlatformSdk();
+#endif
+                    break;
+                case EMiniGamePlatformType.TikTok:
+#if TikTokSdk
+                    return new TikTokPlatformSdk();
 #endif
                     break;
                 default:
@@ -299,7 +306,6 @@ namespace Core.FeiShaMiniGameSdk
             {
                 _platformSdk.AddAdShowCount(EAdType.NativeInterstitial);
             }
-
         }
         
         private static void ExitGame()
@@ -308,11 +314,15 @@ namespace Core.FeiShaMiniGameSdk
             UnRegisterSdk();
         }
 
-        public static void AddToShortCut()
+        public static void AddToShortCut([CanBeNull] Action<bool> callback)
         {
-            _platformSdk.AddToShortCut();
+            _platformSdk.AddToShortCut(callback);
         }
 
+        public static void CanGetShortCutReward(Action<bool> callback)
+        {
+            _platformSdk.CanGetShortCutReward(callback);
+        }
         
         public static void ShartThisGame()
         {
