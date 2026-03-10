@@ -80,9 +80,46 @@ namespace Core.FeiShaMiniGameSdk.TikTokSdk
 
         protected override void StartTimeCheck()
         {
-            
+            TikTokPlatformConfigData curConfigData = _tikTokPlatformData.PlatformConfigData;
+            if (curConfigData != null)
+            {
+                if (curConfigData.StartRefreshTime > 0)
+                {
+                    StartOneTimeTimer("StartTimeRefresh", curConfigData.StartRefreshTime, () =>
+                    {
+                        AdTimer();
+                    });
+                }
+                else
+                {
+                    AdTimer();
+                }
+            }
         }
 
+        private void AdTimer()
+        {
+            TikTokPlatformConfigData curConfigData = _tikTokPlatformData.PlatformConfigData;
+            StartTimer(
+                "InterstitialTimer", 
+                minSeconds: curConfigData.InterstitialRefreshTimeMin, 
+                maxSeconds: curConfigData.InterstitialRefreshTimeMax, 
+                action: () =>
+                {
+                    ShowInterstitial(true);
+                }
+            );
+
+            StartTimer(
+                "RewardVideoTimer", 
+                minSeconds: curConfigData.RewardVideoRefreshTimeMin, 
+                maxSeconds: curConfigData.RewardVideoRefreshTimeMax, 
+                action: () =>
+                {
+                    ShowRewardVideo(null, true);
+                }
+            );
+        }
         public override void CompleteInitOver(string netJson)
         {
             Debug.Log("CompleteInitOver");
