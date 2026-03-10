@@ -146,7 +146,7 @@ namespace Core.FeiShaMiniGameSdk
         /// <summary>
         /// 添加桌面
         /// </summary>
-        public abstract void AddToShortCut();
+        public abstract void AddToShortCut(Action<bool> callBack);
 
         /// <summary>
         /// 分享

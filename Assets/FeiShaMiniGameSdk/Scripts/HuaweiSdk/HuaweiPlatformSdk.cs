@@ -218,7 +218,7 @@ namespace Core.FeiShaMiniGameSdk.HuaweiSdk
 
             if (curConfigData.ShowShortCutTime > 0)
             {
-                DelayExecute(curConfigData.ShowShortCutTime, () => { AddToShortCut(); });
+                DelayExecute(curConfigData.ShowShortCutTime, () => { AddToShortCut(null); });
             }
         }
 
@@ -952,7 +952,7 @@ namespace Core.FeiShaMiniGameSdk.HuaweiSdk
             QG.ExitApplication(exitApplicationOption);
         }
 
-        public override void AddToShortCut()
+        public override void AddToShortCut(Action<bool> callBack)
         {
             HasShortcutInstalledOption hasShortcutInstalledOption = new HasShortcutInstalledOption
             {
@@ -963,17 +963,42 @@ namespace Core.FeiShaMiniGameSdk.HuaweiSdk
                         InstallShortcutOption installShortcutOption = new InstallShortcutOption
                         {
                             message = "将快捷方式添加到桌面，方便下次使用",
-                            success = (res) => { LogUtility.Log("添加成功." + res.message); },
+                            success = (res) =>
+                            {
+                                if (callBack != null)
+                                {
+                                    callBack.Invoke(true);
+                                }
+                                LogUtility.Log("添加成功." + res.message);
+                            },
                             fail = (res) =>
                             {
+                                if (callBack != null)
+                                {
+                                    callBack.Invoke(false);
+                                }
                                 LogUtility.Log("添加失败errocode:" + res.errocode + ",erromsg: " + res.erromsg);
                             },
                             complete = () => { }
                         };
                         QG.InstallShortcut(installShortcutOption);
                     }
+                    else
+                    {
+                        if (callBack != null)
+                        {
+                            callBack.Invoke(false);
+                        }
+                    }
                 },
-                fail = (res) => { LogUtility.Log("查找快捷方式失败" + res.errorMsg); },
+                fail = (res) =>
+                {
+                    if (callBack != null)
+                    {
+                        callBack.Invoke(false);
+                    }
+                    LogUtility.Log("查找快捷方式失败" + res.errorMsg);
+                },
                 complete = () => { }
             };
             QG.HasShortcutInstalled(hasShortcutInstalledOption);

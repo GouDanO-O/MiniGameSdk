@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Core.FeiShaMiniGameSdk.HuaweiSdk;
 using Core.FeiShaMiniGameSdk.Interface;
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -256,9 +257,9 @@ namespace Core.FeiShaMiniGameSdk
             UnRegisterSdk();
         }
 
-        public static void AddToShortCut()
+        public static void AddToShortCut([CanBeNull] Action<bool> callBack)
         {
-            _platformSdk.AddToShortCut();
+            _platformSdk.AddToShortCut(callBack);
         }
 
         
