@@ -131,8 +131,8 @@ namespace Core.FeiShaMiniGameSdk.TikTokSdk
         public int RewardVideoRefreshTimeMax => ParseInt(rewardVideoRefreshTimeMax);
         public int RewardMaxRefreshCount => ParseInt(rewardMaxRefreshCount);
 
-        public int  ShowAdType => ParseInt(showAdType);
-        public int  StartRefreshTime => ParseInt(startRefreshTime);
+        public int ShowAdType => ParseInt(showAdType);
+        public int StartRefreshTime => ParseInt(startRefreshTime);
 
         private static int ParseInt(string value, int defaultValue = 0)
         {

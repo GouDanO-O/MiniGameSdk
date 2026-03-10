@@ -87,5 +87,7 @@ namespace Core.FeiShaMiniGameSdk.Interface
         void ShowNativeInterstitial(bool isAutoShow);
         
         void ShowMultipleRewardVideo(Action<bool> callBack,int showCount, bool isAutoShow);
+
+        void GameOverShowAd();
     }
 }

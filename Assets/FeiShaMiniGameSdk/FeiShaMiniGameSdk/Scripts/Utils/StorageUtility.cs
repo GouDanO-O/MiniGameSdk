@@ -1,4 +1,6 @@
 using System;
+using System.Diagnostics;
+
 #if HuaweiSdk
 using HWWASM;
 #elif WxSdk
@@ -14,7 +16,7 @@ namespace Core.FeiShaMiniGameSdk
     public static class StorageUtility
     {
         #region 字符串存储
-        
+
         /// <summary>
         /// 存储字符串数据
         /// </summary>
@@ -25,7 +27,7 @@ namespace Core.FeiShaMiniGameSdk
 #if WxSdk
                 WX.StorageSetStringSync(key, value);
 #elif TikTokSdk
-                TT.PlayerPrefs.SetString(key,value);
+                TT.PlayerPrefs.SetString(key, value);
 #else
                 PlayerPrefs.SetString(key, value);
                 PlayerPrefs.Save();
@@ -62,11 +64,11 @@ namespace Core.FeiShaMiniGameSdk
                 return defaultValue;
             }
         }
-        
+
         #endregion
 
         #region 整数存储
-        
+
         /// <summary>
         /// 存储整数数据
         /// </summary>
@@ -100,7 +102,8 @@ namespace Core.FeiShaMiniGameSdk
 #if WxSdk
                 return WX.StorageGetIntSync(key,defaultValue);
 #elif TikTokSdk
-                return TT.PlayerPrefs.GetInt(key, defaultValue);
+                UnityEngine.Debug.Log($"获取整数: {TT.PlayerPrefs.GetInt(key)}");
+                return TT.PlayerPrefs.GetInt(key);
 #else
                 return PlayerPrefs.GetInt(key, defaultValue);
 #endif
@@ -111,11 +114,11 @@ namespace Core.FeiShaMiniGameSdk
                 return defaultValue;
             }
         }
-        
+
         #endregion
 
         #region 浮点数存储
-        
+
         /// <summary>
         /// 存储浮点数数据
         /// </summary>
@@ -160,11 +163,11 @@ namespace Core.FeiShaMiniGameSdk
                 return defaultValue;
             }
         }
-        
+
         #endregion
 
         #region 布尔值存储
-        
+
         /// <summary>
         /// 存储布尔值
         /// </summary>
@@ -180,11 +183,11 @@ namespace Core.FeiShaMiniGameSdk
         {
             return GetInt(key, defaultValue ? 1 : 0) == 1;
         }
-        
+
         #endregion
 
         #region 通用操作
-        
+
         /// <summary>
         /// 检查键是否存在
         /// </summary>
@@ -232,7 +235,7 @@ namespace Core.FeiShaMiniGameSdk
                 LogUtility.LogError($"清除所有数据时出错: {e.Message}");
             }
         }
-        
+
         #endregion
 
         /// <summary>
@@ -240,22 +243,53 @@ namespace Core.FeiShaMiniGameSdk
         /// </summary>
         public static string GetLocalId()
         {
-            string localId = GetString("LocalId", "");
-            if (string.IsNullOrEmpty(localId))
+            UnityEngine.Debug.Log("GetLocalId");
+            try
             {
-                localId = Guid.NewGuid().ToString();
-                SetString("LocalId", localId);
+                string localId = GetString("LocalId", "");
+                if (string.IsNullOrEmpty(localId))
+                {
+                    localId = Guid.NewGuid().ToString();
+                    SetString("LocalId", localId);
+                }
+                return localId;
             }
-            return localId;
+            catch (Exception e)
+            {
+
+                LogUtility.LogError($"GetLocalId error:{e}");
+                return null;
+
+            }
+
         }
 
         public static int GetOpenCount()
         {
-            int openCount = GetInt("OpenCount", 0);
-            openCount++;
-            SetInt("OpenCount", openCount);
-            return openCount -1;
+
+            UnityEngine.Debug.Log("GetOpenCount");
+
+            try
+            {
+                UnityEngine.Debug.Log("GetOpenCount1");
+                int openCount = GetInt("OpenCount", 0);
+                UnityEngine.Debug.Log("GetOpenCount2");
+
+                openCount++;
+                UnityEngine.Debug.Log("GetOpenCount3");
+
+                SetInt("OpenCount", openCount);
+                UnityEngine.Debug.Log("GetOpenCount4");
+
+                return openCount - 1;
+            }
+            catch (Exception e)
+            {
+
+                LogUtility.LogError($"GetLocalId error:{e}");
+                return 0;
+            }
         }
-        
+
     }
 }

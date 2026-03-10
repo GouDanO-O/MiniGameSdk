@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Core.FeiShaMiniGameSdk
@@ -33,8 +34,8 @@ namespace Core.FeiShaMiniGameSdk
             GetScreenOrientation();
             GetRelyComponent();
             RegisterEvent();
-            
-            MiniGameSdkManager.InitAsync("wxa493c251e8aecf8e","com.game.yznlw.rg.wx","1.0.0",EMiniGamePlatformType.WeChat);
+            Debug.Log("PrivacyPanel Awake");
+            MiniGameSdkManager.InitAsync("mg1xgkz9wcbqnetx","com.game.pigeonpop.rg.ticktok","1.0.0",EMiniGamePlatformType.TikTok);
         }
 
         /// <summary>

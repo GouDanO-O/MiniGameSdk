@@ -15,6 +15,8 @@ namespace Core.FeiShaMiniGameSdk.TikTokSdk
         
         private TikTokRewardVideoAd _tikTokRewardVideoAd;
         
+        private bool _curGameOverShowAdType = false;
+        
         protected override int LoginProgressCount
         {
             get
@@ -24,26 +26,31 @@ namespace Core.FeiShaMiniGameSdk.TikTokSdk
         }
         protected override void InitSdkInternal()
         {
-            if (this._tikTokPlatformData == null)
-            {
-                this._tikTokPlatformData = new TikTokPlatformData();
-            }
+            Debug.Log("InitSdkInternal");
+            this._tikTokPlatformData = new TikTokPlatformData();
             if (WillShowPrivacyThenInit())
             {
+                Debug.Log("InitSdkInternal1");
+
                 GlobalEvents.Emit(SdkEventNames.ShowPrivacy);
             }
             else
             {
+                Debug.Log("InitSdkInternal2");
+
                 GlobalEvents.Emit(SdkEventNames.SdkInitOverTryLogin);
             }
         }
         
         protected override void SdkLoginInternal()
         {
+            Debug.Log("SdkLoginInternal");
             TT.InitSDK((code, env) =>
             {
+                Debug.Log("SdkLoginInternal1");
                 if (code == 0)
                 {
+                    Debug.Log("SdkLoginInternal2");
                     GlobalEvents.Emit(SdkEventNames.SdkLoginOverAndStartConnectToServer);
                 }
             });
@@ -51,6 +58,8 @@ namespace Core.FeiShaMiniGameSdk.TikTokSdk
 
         public override void ConnectToServer()
         {
+            Debug.Log("ConnectToServer");
+
             NetManager.Instance.ConnectWithBackLogin(
                 DictToJson(SerializeConnectWithBackData()),
                 (response) =>
@@ -76,6 +85,8 @@ namespace Core.FeiShaMiniGameSdk.TikTokSdk
 
         public override void CompleteInitOver(string netJson)
         {
+            Debug.Log("CompleteInitOver");
+
             base.CompleteInitOver(netJson);
             this._tikTokPlatformData.AnalysisAdData(netJson);
             this._tikTokInterstitialAd = new TikTokInterstitialAd();
@@ -194,6 +205,34 @@ namespace Core.FeiShaMiniGameSdk.TikTokSdk
             }
 
             return false;
+        }
+        
+        public override void GameOverShowAd()
+        {
+            if (_tikTokPlatformData.PlatformConfigData.ShowAdType == 0)
+            {
+                
+            }
+            else if (_tikTokPlatformData.PlatformConfigData.ShowAdType == 1)
+            {
+                MiniGameSdkManager.ShowInterstitialAd();
+            }
+            else if (_tikTokPlatformData.PlatformConfigData.ShowAdType == 2)
+            {
+                MiniGameSdkManager.ShowRewardedAd(null);
+            }
+            else if(_tikTokPlatformData.PlatformConfigData.ShowAdType == 3)
+            {
+                if (_curGameOverShowAdType)
+                {
+                    MiniGameSdkManager.ShowRewardedAd(null);
+                }
+                else
+                {
+                    MiniGameSdkManager.ShowInterstitialAd();
+                }
+                _curGameOverShowAdType = !_curGameOverShowAdType;
+            }
         }
     }
 }

@@ -22,7 +22,7 @@ namespace Core.FeiShaMiniGameSdk.TikTokSdk
         {
             _rewardedAd = TT.CreateRewardedVideoAd(new CreateRewardedVideoAdParam
             {
-                AdUnitId = "your_ad_unit_id"
+                AdUnitId = adId
             });
 
             _rewardedAd.OnClose += (isEnded) =>

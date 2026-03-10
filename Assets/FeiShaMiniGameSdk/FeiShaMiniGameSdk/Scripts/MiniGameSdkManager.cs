@@ -24,13 +24,13 @@ namespace Core.FeiShaMiniGameSdk
     public static class MiniGameSdkManager
     {
         private static EMiniGamePlatformType _curPlatformType = EMiniGamePlatformType.Unknown;
-        
+
         private static EInitState _initState = EInitState.NotInitialized;
-        
+
         private static IPlatformSdk _platformSdk;
-        
+
         private static SdkConfig _config;
-        
+
         /// <summary>
         /// 当前平台类型
         /// </summary>
@@ -41,40 +41,58 @@ namespace Core.FeiShaMiniGameSdk
         /// <summary>
         /// 初始化SDK
         /// </summary>
-        public static void InitAsync(string appId,string packageName,string appVersion, EMiniGamePlatformType platformType = EMiniGamePlatformType.Huawei)
+        public static void InitAsync(string appId, string packageName, string appVersion, EMiniGamePlatformType platformType = EMiniGamePlatformType.Huawei)
         {
             if (_initState == EInitState.Initializing)
             {
                 LogUtility.LogWarning("SDK正在初始化中，请勿重复调用");
                 return;
             }
-            
+
             if (_initState == EInitState.Initialized)
             {
                 LogUtility.LogWarning("SDK已初始化完成");
                 return;
             }
-            
+
             _initState = EInitState.Initializing;
+            _curPlatformType = platformType;
             _config = new SdkConfig();
             _config.AppId = appId;
             _config.PackageName = packageName;
-            _config.AppVersion = appVersion; 
+            _config.AppVersion = appVersion;
             LogUtility.ShowLog = _config.EnableLog;
-
             try
             {
-                RegisterEvent();
-                InitLocalData();
-                _platformSdk = CreatePlatformSdk(platformType);
-                LogUtility.Log($"[MiniGameSdk] 开始初始化SDK, 平台: {platformType}, AppId: {_config.AppId}");
-                if (_platformSdk == null)
+
+                if (platformType != EMiniGamePlatformType.TikTok)
                 {
-                    _initState = EInitState.Failed;
-                    return;
+                    RegisterEvent();
+                    InitLocalData();
+                    _platformSdk = CreatePlatformSdk(platformType);
+                    LogUtility.Log($"[MiniGameSdk] 开始初始化SDK, 平台: {platformType}, AppId: {_config.AppId}");
+                    if (_platformSdk == null)
+                    {
+                        _initState = EInitState.Failed;
+                        return;
+                    }
+
+                    _platformSdk.InitSdk();
+                }
+                else
+                {
+                    RegisterEvent();
+                    _platformSdk = CreatePlatformSdk(platformType);
+                    LogUtility.Log($"[MiniGameSdk] 开始初始化SDK, 平台: {platformType}, AppId: {_config.AppId}");
+                    if (_platformSdk == null)
+                    {
+                        _initState = EInitState.Failed;
+                        return;
+                    }
+
+                    _platformSdk.InitSdk();
                 }
 
-                _platformSdk.InitSdk();
             }
             catch (Exception e)
             {
@@ -82,7 +100,7 @@ namespace Core.FeiShaMiniGameSdk
                 LogUtility.LogError($"[MiniGameSdk] 初始化异常: {e}");
             }
         }
-        
+
         /// <summary>
         /// 创建平台
         /// </summary>
@@ -90,32 +108,42 @@ namespace Core.FeiShaMiniGameSdk
         /// <returns></returns>
         private static IPlatformSdk CreatePlatformSdk(EMiniGamePlatformType platformType)
         {
-            _curPlatformType = platformType;
-            switch (platformType)
+            try
             {
-                case EMiniGamePlatformType.Huawei:
+                Debug.Log("CreatePlatformSdk");
+
+                switch (platformType)
+                {
+                    case EMiniGamePlatformType.Huawei:
 #if HuaweiSdk
                     return new HuaweiPlatformSdk();
 #endif
-                    break;
-                case EMiniGamePlatformType.WeChat:
+                        break;
+                    case EMiniGamePlatformType.WeChat:
 #if WxSdk
                     return new WxPlatformSdk();
 #endif
-                    break;
-                case EMiniGamePlatformType.TikTok:
+                        break;
+                    case EMiniGamePlatformType.TikTok:
 #if TikTokSdk
-                    return new TikTokPlatformSdk();
+                        return new TikTokPlatformSdk();
 #endif
-                    break;
-                default:
-                    return null;
+                        break;
+                    default:
+                        return null;
+                }
+                return null;
             }
-            return null;
+            catch (Exception e)
+            {
+                Debug.LogError($"[MiniGameSdk] 创建平台异常: {e}");
+                return null;
+            }
+
         }
-        
+
         #endregion
-        
+
         public static void Login()
         {
             _platformSdk.Login();
@@ -123,6 +151,10 @@ namespace Core.FeiShaMiniGameSdk
 
         public static void ConnectToServer()
         {
+            if (CurrentPlatform == EMiniGamePlatformType.TikTok)
+            {
+                InitLocalData();
+            }
             _platformSdk.ConnectToServer();
         }
 
@@ -131,7 +163,9 @@ namespace Core.FeiShaMiniGameSdk
         /// </summary>
         private static void RegisterEvent()
         {
-            GlobalEvents.On(SdkEventNames.SdkInitOverTryLogin, ()=>
+            Debug.Log("RegisterEvent");
+
+            GlobalEvents.On(SdkEventNames.SdkInitOverTryLogin, () =>
             {
                 LogUtility.Log("[Event] SdkInitOverTryLogin 触发");
                 Login();
@@ -149,17 +183,21 @@ namespace Core.FeiShaMiniGameSdk
             GlobalEvents.On(SdkEventNames.DisagreePrivacy, ExitGame);
             GlobalEvents.On(SdkEventNames.TryExitGame, ExitGame);
         }
-        
+
         /// <summary>
         /// 初始化本地数据
         /// </summary>
         private static void InitLocalData()
         {
+            Debug.Log("InitLocalData");
+
             _config.OpenCount = StorageUtility.GetOpenCount();
             _config.LocalId = StorageUtility.GetLocalId();
             LogUtility.Log($"[MiniGameSdk] 本地数据初始化完成: OpenCount={_config.OpenCount}, LocalId={_config.LocalId}");
+            Debug.Log($"[MiniGameSdk] 本地数据初始化完成: OpenCount={_config.OpenCount}, LocalId={_config.LocalId}");
+
         }
-        
+
         /// <summary>
         /// SDK初始化和登录完毕
         /// </summary>
@@ -169,9 +207,9 @@ namespace Core.FeiShaMiniGameSdk
             LogUtility.Log("SDK初始化和登录完毕");
             _initState = EInitState.Initialized;
             _platformSdk.CompleteInitOver(netJson);
-            SceneManager.LoadScene("GameTester");
+            SceneManager.LoadScene("EmptyStart");
         }
-        
+
         #region IAA
         /// <summary>
         /// 获取SDK配置
@@ -181,11 +219,11 @@ namespace Core.FeiShaMiniGameSdk
         {
             return _config;
         }
-        
+
         /// <summary>
         /// Banner广告
         /// </summary>
-        public static void ShowBannerAd(bool isAutoShow=false)
+        public static void ShowBannerAd(bool isAutoShow = false)
         {
             if (_initState != EInitState.Initialized)
             {
@@ -204,11 +242,11 @@ namespace Core.FeiShaMiniGameSdk
             }
             _platformSdk.ShowNativeInterstitial(isAutoShow);
         }
-        
+
         /// <summary>
         /// 加载并显示插屏广告
         /// </summary>
-        public static void ShowInterstitialAd(bool isAutoShow=false)
+        public static void ShowInterstitialAd(bool isAutoShow = false)
         {
             if (_initState != EInitState.Initialized)
             {
@@ -217,18 +255,18 @@ namespace Core.FeiShaMiniGameSdk
             }
             _platformSdk.ShowInterstitial(isAutoShow);
         }
-        
+
         /// <summary>
         /// 显示激励视频广告
         /// </summary>
-        public static void ShowRewardedAd(Action<bool> callback, bool isAutoShow =false)
+        public static void ShowRewardedAd(Action<bool> callback, bool isAutoShow = false)
         {
             if (_initState != EInitState.Initialized)
             {
                 LogUtility.LogError("未初始化");
                 return;
             }
-            _platformSdk.ShowRewardVideo(callback,isAutoShow);
+            _platformSdk.ShowRewardVideo(callback, isAutoShow);
         }
 
         /// <summary>
@@ -246,7 +284,25 @@ namespace Core.FeiShaMiniGameSdk
             }
             _platformSdk.ShowMultipleRewardVideo(callBack, showCount, isAutoShow);
         }
-        
+
+        /// <summary>
+        /// 游戏结束调用展示的广告
+        /// 0--不展示
+        /// 1--插屏
+        /// 2--激励
+        /// 3--插屏激励轮询
+        /// </summary>
+        public static void GameOverShowAd()
+        {
+            if (_initState != EInitState.Initialized)
+            {
+                LogUtility.LogError("未初始化");
+                return;
+            }
+            
+            _platformSdk.GameOverShowAd();
+        }
+
         #endregion
 
         #region IAP
@@ -264,7 +320,7 @@ namespace Core.FeiShaMiniGameSdk
             }
             _platformSdk.PurchasingIap(productId, callback);
         }
-        
+
         /// <summary>
         /// 正式进入游戏时调用
         /// 用来获取所有补单成功的订单号列表
@@ -277,7 +333,7 @@ namespace Core.FeiShaMiniGameSdk
             {
                 return null;
             }
-            
+
             return _platformSdk.GetReconsumeErrorOrders();
         }
 
@@ -287,7 +343,7 @@ namespace Core.FeiShaMiniGameSdk
         {
             _platformSdk.AddAdShowCount(adType);
         }
-        
+
         public static void AddAdShowCount(string adType)
         {
             if (adType == nameof(EAdType.Banner))
@@ -307,7 +363,7 @@ namespace Core.FeiShaMiniGameSdk
                 _platformSdk.AddAdShowCount(EAdType.NativeInterstitial);
             }
         }
-        
+
         private static void ExitGame()
         {
             _platformSdk.ExitGame();
@@ -323,13 +379,13 @@ namespace Core.FeiShaMiniGameSdk
         {
             _platformSdk.CanGetShortCutReward(callback);
         }
-        
+
         public static void ShartThisGame()
         {
             //TODO 
             //_platformSdk.ShareThisGame();
         }
-        
+
         private static void UnRegisterSdk()
         {
             GlobalEvents.Clear();

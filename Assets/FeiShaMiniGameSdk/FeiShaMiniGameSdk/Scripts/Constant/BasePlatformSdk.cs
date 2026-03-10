@@ -5,7 +5,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Core.FeiShaMiniGameSdk.Interface;
 using Core.FeiShaMiniGameSdk.Net;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Core.FeiShaMiniGameSdk
@@ -216,6 +215,11 @@ namespace Core.FeiShaMiniGameSdk
         }
 
         public virtual void ShowMultipleRewardVideo(Action<bool> callBack,int showCount, bool isAutoShow)
+        {
+            
+        }
+
+        public virtual void GameOverShowAd()
         {
             
         }
