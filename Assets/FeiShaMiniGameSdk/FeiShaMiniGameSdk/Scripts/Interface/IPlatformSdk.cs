@@ -64,6 +64,12 @@ namespace Core.FeiShaMiniGameSdk.Interface
         void ShareThisGame();
 
         /// <summary>
+        /// 添加到侧边栏
+        /// </summary>
+        /// <param name="callback"></param>
+        void AddToSideBar(Action<bool> callback);
+
+        /// <summary>
         /// IAP内购
         /// </summary>
         void PurchasingIap(string productId, Action<bool> callback);

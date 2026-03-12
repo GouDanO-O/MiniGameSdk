@@ -370,7 +370,7 @@ namespace Core.FeiShaMiniGameSdk
             UnRegisterSdk();
         }
 
-        public static void AddToShortCut([CanBeNull] Action<bool> callback)
+        public static void AddToShortCut(Action<bool> callback)
         {
             _platformSdk.AddToShortCut(callback);
         }
@@ -384,6 +384,11 @@ namespace Core.FeiShaMiniGameSdk
         {
             //TODO 
             //_platformSdk.ShareThisGame();
+        }
+
+        public static void AddToSideBar(Action<bool> callback)
+        {
+            _platformSdk.AddToSideBar(callback);
         }
 
         private static void UnRegisterSdk()

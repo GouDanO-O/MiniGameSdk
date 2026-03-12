@@ -152,6 +152,43 @@ namespace Core.FeiShaMiniGameSdk.TikTokSdk
             );
         }
 
+        public override void AddToSideBar(Action<bool> callback)
+        {
+            TT.StartEntranceMission(new TTStartEntranceMissionParam
+            {
+                success = (data) =>
+                {
+                    TT.GetEntranceMissionReward(new TTGetEntranceMissionRewardParam
+                    {
+                        success = (data) =>
+                        {
+                            if (callback != null)
+                            {
+                                callback.Invoke(true);
+                            }
+                            LogUtility.Log("获取奖励成功");
+                        },
+                        fail = (error) =>
+                        {
+                            if (callback != null)
+                            {
+                                callback.Invoke(false);
+                            }
+                            LogUtility.Log($"获取失败: {error}");
+                        }
+                    });
+                },
+                fail = (error) =>
+                {
+                    if (callback != null)
+                    {
+                        callback.Invoke(false);
+                    }
+                    LogUtility.Log($"开始失败: {error}");
+                }
+            });
+        }
+
         public override void CanGetShortCutReward(Action<bool> callback)
         {
             TT.GetShortcutMissionReward(new GetShortcutMissionRewardParam

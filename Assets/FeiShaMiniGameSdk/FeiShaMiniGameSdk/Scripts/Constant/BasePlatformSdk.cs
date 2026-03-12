@@ -170,6 +170,11 @@ namespace Core.FeiShaMiniGameSdk
         /// </summary>
         public abstract void ShareThisGame();
 
+        public virtual void AddToSideBar(Action<bool> callback)
+        {
+            
+        }
+
         public virtual void PurchasingIap(string productId, Action<bool> callback)
         {
         }
