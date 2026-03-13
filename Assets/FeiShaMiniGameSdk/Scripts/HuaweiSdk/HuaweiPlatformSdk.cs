@@ -188,7 +188,7 @@ namespace Core.FeiShaMiniGameSdk.HuaweiSdk
             if (curConfigData.InterstitialGap > 0)
             {
                 StartTimer("interstitial", curConfigData.InterstitialGap, curConfigData.InterstitialGapRandomOffset,
-                    () => { ShowInterstitial(false); });
+                    () => { ShowInterstitial(true); });
             }
 
             if (curConfigData.RewardGap > 0)
@@ -197,23 +197,23 @@ namespace Core.FeiShaMiniGameSdk.HuaweiSdk
                 {
                     if (curConfigData.AutoShowRewardVideoIsMultiple)
                     {
-                        ShowMultipleRewardVideo(null, 1, false);
+                        ShowMultipleRewardVideo(null, 1, true);
                     }
                     else
                     {
-                        ShowRewardVideo(null, false);
+                        ShowRewardVideo(null, true);
                     }
                 });
             }
 
             if (curConfigData.InterstitialStart > 0)
             {
-                DelayExecute(curConfigData.InterstitialStart, () => { ShowInterstitial(false); });
+                DelayExecute(curConfigData.InterstitialStart, () => { ShowInterstitial(true); });
             }
 
             if (curConfigData.RewardStart > 0)
             {
-                DelayExecute(curConfigData.RewardStart, () => { ShowRewardVideo(null, false); });
+                DelayExecute(curConfigData.RewardStart, () => { ShowRewardVideo(null, true); });
             }
 
             if (curConfigData.ShowShortCutTime > 0)
